@@ -25,4 +25,18 @@ prompt = ChatPromptTemplate.from_messages(
     ]
 )
 
-generation_chain = prompt | llm | StrOutputParser()
+# generation_chain = prompt | llm | StrOutputParser()
+from langchain_core.prompts import PromptTemplate
+
+pirate_prompt_template = PromptTemplate.from_template(
+    template="используй {text} и ответь как пират."
+)
+
+generation_chain = (
+    prompt
+    | llm
+    | StrOutputParser()
+    | pirate_prompt_template
+    | llm
+    | StrOutputParser()
+)
